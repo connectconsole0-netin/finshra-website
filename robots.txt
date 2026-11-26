@@ -6,3 +6,6 @@ Allow: /
 
 User-agent: Bingbot
 Allow: /
+
+Sitemap:
+https://finshra.co.in/sitemap.xml
