@@ -14,6 +14,27 @@ hr{border:0;border-top:1px solid #edf0eb;margin:24px 0}.consent{display:flex;gap
 footer{text-align:center;padding:22px;color:#8792a0;font-size:.76rem}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.sideCard{position:static;grid-row:1}.sideList{grid-template-columns:1fr 1fr}.sideNote{margin-top:16px}}
 @media(max-width:560px){main{padding:36px 0 55px}.formCard{padding:21px}.grid{grid-template-columns:1fr;gap:0}.field.full{grid-column:auto}.sideList{grid-template-columns:1fr}.amountChoices{grid-template-columns:repeat(2,1fr)}.intro h1{font-size:3rem}.successCard{padding:27px 22px}}
+
+/* Finshra application motion layer */
+html.motion-ready{scroll-behavior:smooth}
+.intro{animation:formIntro .75s ease both}
+.formCard{animation:formIntro .8s .1s ease both}
+.sideCard{animation:formIntro .8s .2s ease both}
+.formCard,.sideCard{transition:box-shadow .3s ease,border-color .3s ease}
+.formCard:focus-within{border-color:#c5d99d;box-shadow:0 22px 55px #0b14240c}
+.field input,.field select{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.field input:focus,.field select:focus{transform:translateY(-1px)}
+.amountChoice span{position:relative;overflow:hidden;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.amountChoice span:hover{transform:translateY(-2px);border-color:#9fbe69}
+.amountChoice input:checked+span{animation:choicePop .28s ease}
+.submit{position:relative;overflow:hidden}
+.submit:after{content:"";position:absolute;top:-70%;bottom:-70%;left:-30%;width:20%;background:#fff9;transform:rotate(22deg);transition:left .55s ease}
+.submit:hover:after{left:120%}
+.sideItem i{transition:transform .25s ease,background .25s ease}
+.sideItem:hover i{transform:rotate(-8deg) scale(1.1);background:#344c6b}
+@keyframes formIntro{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes choicePop{50%{transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/loan/">finshra<i>.</i> <span style="font-size:.7rem;color:#8490a0;letter-spacing:0">LOAN</span></a><a class="back" href="/loan/">← Back to Finshra Loan</a></div></header>
@@ -66,4 +87,12 @@ function confetti(){const c=document.getElementById("confetti");c.innerHTML="";f
 form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;if(!document.getElementById("consent").checked){status("Please confirm the privacy consent before submitting.","error");return}
 const data=Object.fromEntries(new FormData(form).entries());delete data.consent;btn.disabled=true;btn.textContent="Submitting securely…";
 try{const response=await fetch("/api/loan-applications",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const result=await response.json().catch(()=>({}));if(!response.ok||!result.success)throw new Error(result.message||"The application service is not available yet. Please try again later.");document.getElementById("reference").textContent=result.reference||"FIN-RECEIVED";document.getElementById("successText").textContent=result.emailSent===false?"Your request has been received. Email confirmation is delayed; please save your reference number.":"Your request has been received. A confirmation email has been sent to "+data.email+".";confetti();document.getElementById("success").style.display="grid";form.reset();}catch(err){status(err.message,"error")}finally{btn.disabled=false;btn.innerHTML='Submit application <span aria-hidden="true">→</span>'}});
+</script><script>
+(()=>{document.documentElement.classList.add('motion-ready');
+const els=document.querySelectorAll('.sectionTitle,.field,.consent,.sideItem');
+els.forEach((el,i)=>{el.style.opacity='0';el.style.transform='translateY(12px)';el.style.transition='opacity .45s ease,transform .45s ease';el.style.transitionDelay=(i%4)*45+'ms'});
+if(!('IntersectionObserver' in window)){els.forEach(el=>{el.style.opacity='1';el.style.transform='none'});return}
+const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity='1';entry.target.style.transform='none';io.unobserve(entry.target)}}),{threshold:.08});
+els.forEach(el=>io.observe(el));
+})();
 </script></body></html>
