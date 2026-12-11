@@ -23,14 +23,42 @@ h1{font-size:clamp(3.15rem,6.5vw,5.9rem);line-height:.98;letter-spacing:-.075em;
 .banner{background:var(--navy);color:#fff;border-radius:30px;padding:42px;display:flex;justify-content:space-between;align-items:center;gap:28px}.banner h2{font-size:clamp(2rem,4vw,3rem);max-width:620px;margin:0;line-height:1.05;letter-spacing:-.06em}.banner p{color:#bac5d4;max-width:620px}
 .faq{max-width:850px;margin-top:30px}.faq details{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px 21px;margin:11px 0}.faq summary{font-weight:800;cursor:pointer}.faq details p{color:var(--muted);margin-bottom:0}
 footer{background:#09111f;color:#d7dfeb;padding:38px 0 28px}.footTop{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.footBrand{font-size:1.4rem;font-weight:950;letter-spacing:-.06em}.footBrand i{font-style:normal;color:var(--mint)}.footLinks{display:flex;gap:18px;flex-wrap:wrap}.footLinks a{color:#c2ccda;text-decoration:none;font-size:.86rem}.footBottom{border-top:1px solid #ffffff1a;margin-top:30px;padding-top:20px;color:#9ba8ba;font-size:.78rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:820px){.heroGrid{grid-template-columns:1fr;gap:38px}.hero{padding:55px 0 60px}.heroVisual{min-height:370px}.loanCards{grid-template-columns:1fr; }.calculator{grid-template-columns:1fr}.banner{align-items:flex-start;flex-direction:column}.section{padding:62px 0}
+@media(max-width:820px){.heroGrid{grid-template-columns:1fr;gap:38px}.hero{padding:55px 0 60px}.heroVisual{min-height:370px}.loanCards{grid-template-columns:1fr; }.calculator{grid-template-columns:1fr}.banner{align-items:flex-start;flex-direction:column}.section{padding:62px 0}}
 @media(max-width:600px){.wrap{width:min(100% - 28px,1160px)}.nav{min-height:68px;flex-wrap:wrap;padding:13px 0}.navlinks{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.navlinks a{font-size:.78rem;text-align:center;padding:7px 3px}.navlinks .btn{grid-column:span 3}.hero h1{font-size:clamp(2.9rem,14vw,4.2rem)}.heroVisual{padding:23px;min-height:350px}.visualTitle{margin-top:43px;font-size:2rem}.trustGrid{grid-template-columns:1fr}.loanCards{grid-template-columns:1fr;gap:12px}.process{grid-template-columns:1fr}.section{padding:52px 0}.calcPanel,.calcResult{padding:22px}.banner{padding:27px}.footBottom{display:block}.footBottom span{adisplay:none;margin-top:8px}}
+
+/* Finshra motion layer: restrained, accessible and lightweight */
+:root{--gold:#e8b85d}
+html.motion-ready{scroll-behavior:smooth}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;width:430px;height:430px;border:1px solid #b9d78a66;border-radius:50%;right:-170px;bottom:-270px;z-index:-1;animation:orbit 26s linear infinite}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #e8b85d55;border-radius:50%;right:8%;top:18%;z-index:-1;animation:orbit 19s linear infinite reverse}
+.visualMark{position:relative}
+.visualMark:after{content:"✦";color:var(--gold);font-size:1.3rem}
+.visualIcon{transition:transform .3s ease,background .3s ease}
+.visualRow:hover .visualIcon{transform:rotate(-8deg) scale(1.1);background:#354d6c}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset:-80% auto -80% -35%;width:25%;transform:rotate(22deg);background:#ffffff75;transition:left .55s ease}
+.btn:hover:after{left:120%}
+.loanCard{position:relative;overflow:hidden}
+.loanCard:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-50px;top:-50px;background:#c9f27b55;transition:transform .35s ease}
+.loanCard:hover:after{transform:scale(2.2)}
+.calcResult{position:relative;overflow:hidden}
+.calcResult:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff20;border-radius:50%;right:-80px;bottom:-105px;pointer-events:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.reveal.is-visible{opacity:1;transform:none}
+.heroGrid>div:first-child{animation:heroIn .8s .08s both}
+.heroVisual{animation:heroIn .9s .18s both,heroFloat 7s 1s ease-in-out infinite;transform-origin:center}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:820px){.hero:after{right:-5%;top:12%}.heroVisual{animation:heroIn .8s .12s both}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/loan/">finshra<i>.</i> <span style="font-size:.72rem;letter-spacing:0;color:#7b8796;font-weight:750">LOAN</span></a><nav class="navlinks"><a href="#options">Loan options</a><a href="#process">How it works</a><a href="#calculator">EMI calculator</a><a class="btn" href="/loan/apply/">Apply Loan <span>→</span></a></nav></div></header>
 <main>
-<section class="hero"><div class="wrap heroGrid"><div><span class="eyebrow"><span class="dot"></span>A clearer application experience</span><h1>Move forward with a <em>clearer</em> loan journey.</h1><p class="lead">Explore borrowing options and submit your details for an initial review. Finshra is a technology platform— NOT a bank or NBFC. Any loan offer, rate, eligibility decision and diubursal comes only from the regulated lender.</p><div class="actions"><a class="btn" href="/loan/apply/">Start your application <span>→</span></a><a class="btn outline" href="#process">Understand the process</a></div><p class="fine">No guaranteed approval. No instant pre-approval claims. No fee to submit this application.</p></div>
+<section class="hero"><div class="wrap heroGrid"><div><span class="eyebrow"><span class="dot"></span>A clearer application experience</span><h1>Move forward with a <em>clearer</em> loan journey.</h1><p class="lead">Explore borrowing options and submit your details for an initial review. Finshra is a technology platform— NOT a bank or NBFC. Any loan offer, rate, eligibility decision and disbursal comes only from the regulated lender.</p><div class="actions"><a class="btn" href="/loan/apply/">Start your application <span>→</span></a><a class="btn outline" href="#process">Understand the process</a></div><p class="fine">No guaranteed approval. No instant pre-approval claims. No fee to submit this application.</p></div>
 <aside class="heroVisual"><div class="visualTop"><span>FINSHRA LOAN JOURNEY</span><span class="visualMark"></span></div><h2 class="visualTitle">Your next step, made <span>simpler.</span></h2><div class="visualRows"><div class="visualRow"><span class="visualIcon">⌕</span><div><b>Share basic details</b><small>Only the information needed to review your request</small></div></div><div class="visualRow"><span class="visualIcon">✓</span><div><b>Understand the next step</b><small>No promise of approval or lender offer</small></div></div><div class="visualRow"><span class="visualIcon">↗</span><div><b>Stay informed</b><small>Receive an application acknowledgement by email</small></div></div></div></aside></div></section>
 <section class="trust"><div class="wrap trustGrid"><div class="trustItem"><span>✓</span> No application submission fee</div><div class="trustItem"><span>◇</span> Clear consent before sharing data</div><div class="trustItem"><span>⌁</span> Lender makes the credit decision</div></div></section>
 <section class="section white" id="options"><div class="wrap"><div class="sectionHead"><span class="kicker">Explore loan categories</span><h2>Start with the need you have.</h2><p class="sub">The categories below describe the kinds of requests the platform may support. Actual products, lender availability, eligibility and terms depend on verified lending partners.</p></div><div class="loanCards">
@@ -63,4 +91,11 @@ const $=id=>document.getElementById(id), money=n=>"₹"+Math.round(n).toLocaleSt
 function calc(){const p=+$("amount").value,r=+$("rate").value/1200,n=+$("tenure").value;const emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);$("amountOut").textContent=money(p);$("rateOut").textContent=$("rate").value+"%";$("tenureOut").textContent=n+" months";$("emi").textContent=money(emi);$("totalPay").textContent="Total repayment: "+money(emi*n);$("interestPay").textContent="Total interest: "+money(emi*n-p)}
 ["amount","rate","tenure"].forEach(id=>$(id).addEventListener("input",calc));calc();
 </script>
-</body></html>
+<script>
+(()=>{document.documentElement.classList.add('motion-ready');
+const targets='.trustItem,.sectionHead,.loanCard,.processItem,.calcPanel,.calcResult,.banner,.faq details';
+document.querySelectorAll(targets).forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--reveal-delay',(i%3)*85+'ms')});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
+else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('is-visible'));
+})();
+</script></body></html>
