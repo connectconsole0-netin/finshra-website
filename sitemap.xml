@@ -1,11 +1,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://finshra.co.in/</loc>
-  </url>
-  <url>
-    <loc>https://finshra.co.in/partner/</loc>
-  </url>
-  <url>
-    <loc>https://finshra.co.in/earn-from-home/</loc>
-  </url>
+  <url><loc>https://finshra.co.in/</loc></url>
+  <url><loc>https://finshra.co.in/partner/</loc></url>
+  <url><loc>https://finshra.co.in/earn-from-home/</loc></url>
+  <url><loc>https://finshra.co.in/loan/</loc></url>
+  <url><loc>https://finshra.co.in/loan/apply/</loc></url>
+  <url><loc>https://finshra.co.in/loan/privacy/</loc></url>
+  <url><loc>https://finshra.co.in/loan/terms/</loc></url>
 </urlset>
