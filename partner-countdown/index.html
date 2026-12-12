@@ -19,6 +19,51 @@ section{padding:66px 0}.section-head{max-width:740px}.kicker{color:#688d35;font-
 footer{padding:28px 0;border-top:1px solid var(--line);color:#66756a;font-size:.83rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .sticky{display:none}
 @media(max-width:760px){header{padding:15px 0}.hero{padding:42px 0}.hero-grid{grid-template-columns:1fr;gap:26px}.hero h1{font-size:clamp(2.7rem,14vw,4.2rem)}section{padding:48px 0}.cards,.steps{grid-template-columns:1fr}.invite{grid-template-columns:1fr}.mission{padding:21px}.sticky{display:block;position:fixed;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#10251bf2;z-index:10}.sticky .btn{width:100%}body{padding-bottom:75px}}
+
+/* Cross-device layout hardening */
+html,body{max-width:100%;overflow-x:hidden}
+body{min-width:320px}
+img,svg,video,canvas{max-width:100%;height:auto}
+.wrap{min-width:0}
+.hero-grid>* ,.mission-top>* ,.invite>* ,.foot>*{min-width:0}
+.card,.step,.mission,.section-head{overflow-wrap:anywhere}
+.btn{max-width:100%;white-space:normal;text-align:center}
+@media (min-width:761px) and (max-width:1024px){
+ .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:22px}
+ .cards,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ section{padding:56px 0}
+ .mission{padding:22px}
+}
+@media (max-width:760px){
+ .wrap{width:calc(100% - 28px)}
+ .hero-grid{grid-template-columns:minmax(0,1fr)}
+ .cards,.steps{grid-template-columns:minmax(0,1fr)}
+ .invite{grid-template-columns:minmax(0,1fr)}
+ .invite .btn{width:100%}
+ .clock{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .time{min-width:0;padding:10px 2px}
+ .time b{font-size:clamp(1.15rem,6vw,1.65rem)}
+ .time span{font-size:.58rem}
+ section{padding:46px 0}
+ .mission{min-width:0;padding:19px}
+ .target{font-size:clamp(2.25rem,11vw,4rem)}
+ .sticky{padding-left:12px;padding-right:12px}
+}
+@media (max-width:360px){
+ .wrap{width:calc(100% - 22px)}
+ .mission{padding:16px}
+ .mission-top{align-items:flex-start;flex-wrap:wrap}
+ .clock{gap:4px}
+ .time b{font-size:1.12rem}
+ .time span{font-size:.54rem}
+ .cta{display:grid;grid-template-columns:minmax(0,1fr)}
+ .cta .btn{width:100%}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:900px){
+ .hero{padding:28px 0}
+ section{padding:34px 0}
+}
+
 </style>
 </head>
 <body>
