@@ -203,6 +203,26 @@ button,.btn,.nav-cta{max-width:100%;white-space:normal;text-align:center}
  .section{padding:36px 0}
 }
 
+
+/* Focused registration experience: the partner URL opens directly on the form. */
+.topbar .navlinks,.topbar .nav-cta{display:none!important}
+.topbar .nav{justify-content:center;min-height:66px}
+.brand-logo{object-position:center}
+.hero{min-height:calc(100svh - 66px);padding:30px 0 42px;display:flex;align-items:center}
+.hero-grid{display:flex!important;justify-content:center;align-items:center;width:100%}
+.hero-copy{display:none!important}
+.register-card{width:min(100%,560px);margin-inline:auto}
+.section{display:none!important}
+.footer{padding:14px 0}
+.footer-top{justify-content:center;text-align:center}
+.footer-top span{display:none}
+.footer-links{justify-content:center;margin-top:10px;padding-top:10px}
+.footer .business-info{display:none}
+@media(max-width:720px){
+ .hero{min-height:calc(100svh - 64px);padding:16px 0 24px}
+ .register-card{width:100%;padding:22px 17px}
+}
+
 </style>
 </head>
 <body>
@@ -234,8 +254,8 @@ button,.btn,.nav-cta{max-width:100%;white-space:normal;text-align:center}
 
   <aside class="register-card" id="register-card">
    <div class="form-top"><span class="form-kicker">Get started with Finshra</span><span class="fee-pill">One-time fee · ₹25</span></div>
-   <h2>Create your partner account</h2>
-   <p class="form-intro">Enter your details, verify your mobile number and continue to secure payment.</p>
+   <h2>Join Finshra</h2>
+   <p class="form-intro">Complete the short form, verify your mobile number and pay the one-time ₹25 registration fee. Registration does not guarantee work or income.</p>
 
    <form id="partner-form">
     <div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name" required placeholder="Enter your full name"></div>
