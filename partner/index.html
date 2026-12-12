@@ -204,6 +204,14 @@ button,.btn,.nav-cta{max-width:100%;white-space:normal;text-align:center}
 }
 
 
+
+.earn-points{display:grid;gap:10px;margin:15px 0 12px}
+.earn-points>div{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid #e4ebdf;border-radius:13px;background:#f8fbf5}
+.earn-points>div>span:first-child{display:grid;place-items:center;flex:0 0 21px;height:21px;border-radius:50%;background:#e5f0d9;color:#416c2b;font-weight:900;font-size:.8rem;margin-top:1px}
+.earn-points strong{display:block;color:#294532;font-size:.88rem;line-height:1.35}
+.earn-points small{display:block;color:#68766c;font-size:.79rem;line-height:1.4;margin-top:2px}
+.earn-disclosure{margin:10px 0 14px;padding:10px 12px;border-radius:11px;background:#f4f6f1;color:#687268;font-size:.76rem;line-height:1.45}
+
 /* Focused registration experience: the partner URL opens directly on the form. */
 .topbar .navlinks,.topbar .nav-cta{display:none!important}
 .topbar .nav{justify-content:center;min-height:66px}
@@ -254,8 +262,14 @@ button,.btn,.nav-cta{max-width:100%;white-space:normal;text-align:center}
 
   <aside class="register-card" id="register-card">
    <div class="form-top"><span class="form-kicker">Get started with Finshra</span><span class="fee-pill">One-time fee · ₹25</span></div>
-   <h2>Join Finshra</h2>
-   <p class="form-intro">Complete the short form, verify your mobile number and pay the one-time ₹25 registration fee. Registration does not guarantee work or income.</p>
+   <h2>Earn with Finshra</h2>
+   <p class="form-intro">Get access to eligible earning opportunities through approved activities—work from home or participate in local projects.</p>
+   <div class="earn-points" aria-label="Potential earning activities">
+    <div><span aria-hidden="true">✓</span><span><strong>App testing & surveys</strong><small>Complete approved tasks and share feedback.</small></span></div>
+    <div><span aria-hidden="true">✓</span><span><strong>Customer & loan referrals</strong><small>Earn eligible commissions on qualifying referrals.</small></span></div>
+    <div><span aria-hidden="true">✓</span><span><strong>Local projects & services</strong><small>Participate in projects available in your area.</small></span></div>
+   </div>
+   <p class="earn-disclosure">One-time registration fee: ₹25. Tasks, eligibility and payouts vary. No work or income is guaranteed; partners do not earn simply by recruiting other paid partners.</p>
 
    <form id="partner-form">
     <div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name" required placeholder="Enter your full name"></div>
