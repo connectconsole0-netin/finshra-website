@@ -164,6 +164,43 @@ button.otp-loading{display:inline-flex;align-items:center;justify-content:center
   .footer-top,.footer-links{flex-direction:column}
 }
 
+
+/* Cross-device layout hardening */
+img,svg,video,canvas{max-width:100%;height:auto}
+.wrap{min-width:0}
+body{min-width:320px}
+.hero-grid>* ,.nav>* ,.fee-band>* ,.footer-top>* ,.footer-links>*{min-width:0}
+.card,.step,.register-card,.section-head{min-width:0;overflow-wrap:anywhere}
+button,.btn,.nav-cta{max-width:100%;white-space:normal;text-align:center}
+.field input,.field select,#otp-code{max-width:100%;min-width:0}
+@media (min-width:721px) and (max-width:1024px){
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .section{padding:60px 0}
+ .hero-grid{gap:28px}
+}
+@media (max-width:720px){
+ .wrap{width:calc(100% - 28px)}
+ .cards,.steps{grid-template-columns:minmax(0,1fr)}
+ .section{padding:46px 0}
+ .fee-band{width:100%}
+ .otp-actions>*{flex:1 1 145px}
+ .footer-top,.footer-links{align-items:flex-start}
+}
+@media (max-width:380px){
+ body{font-size:15px}
+ .wrap{width:calc(100% - 22px)}
+ .register-card{padding:18px 13px}
+ .card{padding:18px}
+ .fee-pill{white-space:normal}
+ .hero-points{display:grid;grid-template-columns:1fr}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:900px){
+ .hero{padding:22px 0}
+ .hero-grid{gap:18px}
+ .section{padding:36px 0}
+}
+
 </style>
 </head>
 <body>
