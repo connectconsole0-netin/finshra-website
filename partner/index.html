@@ -205,6 +205,22 @@ button,.btn,.nav-cta{max-width:100%;white-space:normal;text-align:center}
 
 
 
+
+.conversion-kicker{display:inline-flex;align-items:center;color:#668b3f;font-size:.7rem;font-weight:900;letter-spacing:.12em;margin:4px 0 3px}
+.register-card h2{font-size:clamp(1.8rem,4vw,2.25rem);max-width:470px}
+.earn-highlight{color:#719b42}
+.form-intro{font-size:.91rem;margin-bottom:13px}
+.earn-points{gap:8px;margin:12px 0}
+.earn-points>div{padding:9px 11px;background:#fbfcf9}
+.fee-explainer{display:grid;gap:2px;padding:11px 13px;border-radius:12px;background:#edf5e6;border:1px solid #dce9ce;color:#36572b;margin:10px 0}
+.fee-explainer strong{font-size:.88rem}
+.fee-explainer span{font-size:.76rem;color:#61745b}
+.earn-disclosure{margin:9px 0 13px;font-size:.73rem}
+#partner-form .field{margin:10px 0}
+#partner-form .field input,#partner-form .field select{min-height:48px}
+#partner-form button[type=submit]{min-height:56px;font-size:1.02rem}
+@media(max-width:720px){.register-card h2{font-size:1.85rem}.earn-points>div{padding:8px 10px}}
+
 .earn-points{display:grid;gap:10px;margin:15px 0 12px}
 .earn-points>div{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid #e4ebdf;border-radius:13px;background:#f8fbf5}
 .earn-points>div>span:first-child{display:grid;place-items:center;flex:0 0 21px;height:21px;border-radius:50%;background:#e5f0d9;color:#416c2b;font-weight:900;font-size:.8rem;margin-top:1px}
@@ -262,14 +278,16 @@ button,.btn,.nav-cta{max-width:100%;white-space:normal;text-align:center}
 
   <aside class="register-card" id="register-card">
    <div class="form-top"><span class="form-kicker">Get started with Finshra</span><span class="fee-pill">One-time fee · ₹25</span></div>
-   <h2>Earn with Finshra</h2>
-   <p class="form-intro">Get access to eligible earning opportunities through approved activities—work from home or participate in local projects.</p>
-   <div class="earn-points" aria-label="Potential earning activities">
-    <div><span aria-hidden="true">✓</span><span><strong>App testing & surveys</strong><small>Complete approved tasks and share feedback.</small></span></div>
-    <div><span aria-hidden="true">✓</span><span><strong>Customer & loan referrals</strong><small>Earn eligible commissions on qualifying referrals.</small></span></div>
-    <div><span aria-hidden="true">✓</span><span><strong>Local projects & services</strong><small>Participate in projects available in your area.</small></span></div>
+   <div class="conversion-kicker">FINSHRA PARTNER PROGRAMME</div>
+   <h2>Turn your time into <span class="earn-highlight">earning opportunities.</span></h2>
+   <p class="form-intro">Join for ₹25 once. Explore approved tasks and referral projects you may qualify for—online or in your local area.</p>
+   <div class="earn-points" aria-label="Ways to earn through approved activities">
+    <div><span aria-hidden="true">✓</span><span><strong>Work online</strong><small>App testing, surveys and digital campaigns.</small></span></div>
+    <div><span aria-hidden="true">✓</span><span><strong>Earn eligible commissions</strong><small>Qualifying customer and loan referrals.</small></span></div>
+    <div><span aria-hidden="true">✓</span><span><strong>Explore local projects</strong><small>Worker connections and approved service activities.</small></span></div>
    </div>
-   <p class="earn-disclosure">One-time registration fee: ₹25. Tasks, eligibility and payouts vary. No work or income is guaranteed; partners do not earn simply by recruiting other paid partners.</p>
+   <div class="fee-explainer"><strong>₹25 one-time partner registration</strong><span>No monthly subscription. Worker registration is free.</span></div>
+   <p class="earn-disclosure">Finshra is not a salaried job. Tasks depend on availability and eligibility; income is not guaranteed. Earnings come from qualifying activities under stated terms—not from recruiting paid partners.</p>
 
    <form id="partner-form">
     <div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name" required placeholder="Enter your full name"></div>
@@ -287,7 +305,7 @@ button,.btn,.nav-cta{max-width:100%;white-space:normal;text-align:center}
     </div>
     <div class="field"><label for="state">State / UT</label><select id="state" name="state" required><option value="">Select your state</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Other / UT</option></select></div>
     <label class="consent-row"><input type="checkbox" id="agree" required><span class="consent-copy">I have read and accept the <a href="/terms/">Terms</a>, <a href="/privacy/">Privacy Policy</a> and <a href="/refund/">Refund Policy</a>.</span></label>
-    <button class="btn-primary" type="submit">Continue to secure ₹25 payment <span aria-hidden="true">→</span></button>
+    <button class="btn-primary" type="submit">Join now · Pay ₹25 <span aria-hidden="true">→</span></button>
    </form>
    <p id="form-status" class="muted" role="status" aria-live="polite" style="margin:10px 0 0"></p>
    <p class="secure-note"><span aria-hidden="true">🔒</span> Payment is processed through Cashfree secure checkout.</p>
@@ -587,7 +605,7 @@ if (verifiedPhone !== expectedPhone) {
     } catch (err) {
       showStatus(err.message || "Could not start checkout. Please try again.");
       submitButton.disabled = false;
-      submitButton.textContent = "Continue to ₹25 secure payment";
+      submitButton.textContent = "Join now · Pay ₹25";
     }
   });
 })();
