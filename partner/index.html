@@ -40,7 +40,7 @@ button,a,input,select,summary{-webkit-tap-highlight-color:transparent}
 h1{font-size:clamp(2.7rem,5.6vw,5rem);line-height:1.01;letter-spacing:-.075em;color:var(--forest);margin:22px 0 18px;max-width:650px}
 h1 span{color:#719b42}
 .hero-lead{font-size:1.13rem;color:#5d6b61;max-width:570px;line-height:1.65;margin:0}
-.hero-points{display:flex;flex-wrap:wrap;gap:10px 18px;margin:24px 0 0;color:#405448;font-size:.9rem;font-weight:700}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hero-actions .btn{min-height:48px}.hero-points{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0 0;color:#405448;font-size:.9rem;font-weight:700}
 .hero-points span{display:flex;align-items:center;gap:7px}
 .hero-points i{font-style:normal;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#e3efd6;color:#4e7b2c;font-size:.78rem}
 .trust-strip{display:flex;align-items:center;gap:12px;margin-top:28px;color:#68766c;font-size:.82rem}
@@ -123,7 +123,8 @@ button.otp-loading{display:inline-flex;align-items:center;justify-content:center
  .hero-copy{order:1;padding:0 2px}
  h1{font-size:clamp(2.35rem,10vw,3.25rem);margin:14px 0 12px;line-height:1.02}
  .hero-lead{font-size:.98rem}
- .hero-points{gap:9px 13px;font-size:.84rem;margin-top:17px}
+ .hero-actions{display:grid;grid-template-columns:minmax(0,1fr)}.hero-actions .btn{width:100%}
+  .hero-points{gap:9px 13px;font-size:.84rem;margin-top:17px}
  .trust-strip{margin-top:18px;font-size:.78rem}
  .register-card h2{font-size:1.65rem}
  .section{padding:49px 0}
@@ -148,8 +149,8 @@ button.otp-loading{display:inline-flex;align-items:center;justify-content:center
   .navlinks{display:none !important}
   .hero{padding:17px 0 42px}
   .hero-grid{display:flex !important;flex-direction:column !important;align-items:stretch;gap:23px}
-  .register-card{order:0 !important;width:100%;min-width:0;padding:22px 17px;border-radius:21px}
-  .hero-copy{order:1 !important;padding:0 2px}
+  .hero-copy{order:0 !important;padding:0 2px}
+  .register-card{order:1 !important;width:100%;min-width:0;padding:22px 17px;border-radius:21px}
   h1{font-size:clamp(2.35rem,7vw,3.25rem);margin:14px 0 12px;line-height:1.02}
   .hero-lead{font-size:.98rem}
   .hero-points{gap:9px 13px;font-size:.84rem;margin-top:17px}
@@ -193,7 +194,8 @@ button,.btn,.nav-cta{max-width:100%;white-space:normal;text-align:center}
  .register-card{padding:18px 13px}
  .card{padding:18px}
  .fee-pill{white-space:normal}
- .hero-points{display:grid;grid-template-columns:1fr}
+ .hero-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  .hero-points{display:grid;grid-template-columns:1fr}
 }
 @media (orientation:landscape) and (max-height:520px) and (max-width:900px){
  .hero{padding:22px 0}
@@ -219,8 +221,9 @@ button,.btn,.nav-cta{max-width:100%;white-space:normal;text-align:center}
  <div class="wrap hero-grid">
   <div class="hero-copy">
    <span class="kicker">The Finshra Partner Programme · Pan India</span>
-   <h1>Make connections.<br><span>Create opportunity.</span></h1>
-   <p class="hero-lead">A simple digital platform to participate in eligible product, service and worker-connection activities. Explore the programme and see how it works.</p>
+   <h1>Find opportunities.<br><span>Start with Finshra.</span></h1>
+   <p class="hero-lead">Join the Finshra Partner Programme for a one-time ₹25 fee. Explore app testing, approved customer referrals, surveys and local service activities. Available tasks depend on eligibility and project openings.</p>
+   <div class="hero-actions"><a class="btn btn-primary" href="#register-card">Register for ₹25 <span aria-hidden="true">→</span></a><a class="btn btn-light" href="#how-it-works">Explore partner activities</a></div>
    <div class="hero-points">
     <span><i>✓</i> One-time ₹25 registration</span>
     <span><i>✓</i> Online partner dashboard</span>
@@ -327,6 +330,25 @@ button,.btn,.nav-cta{max-width:100%;white-space:normal;text-align:center}
   const submitButton = form.querySelector('button[type="submit"]');
   const params = new URLSearchParams(window.location.search);
   const returnedOrderId = params.get("order_id");
+
+  // Non-personal conversion event bridge for an installed GTM/dataLayer or Meta Pixel.
+  window.dataLayer = window.dataLayer || [];
+  function trackFinshraEvent(eventName, payload = {}) {
+    window.dataLayer.push({ event: eventName, ...payload });
+    if (typeof window.fbq === "function") {
+      if (eventName === "finshra_partner_registration_paid") window.fbq("track", "Purchase", { value: 25, currency: "INR" });
+      if (eventName === "finshra_partner_otp_verified") window.fbq("trackCustom", "PartnerOTPVerified");
+      if (eventName === "finshra_partner_checkout_started") window.fbq("track", "InitiateCheckout", { value: 25, currency: "INR" });
+    }
+  }
+  trackFinshraEvent("finshra_partner_landing_view");
+  let registrationStartedTracked = false;
+  form.addEventListener("focusin", () => {
+    if (!registrationStartedTracked) {
+      registrationStartedTracked = true;
+      trackFinshraEvent("finshra_partner_registration_started");
+    }
+  }, { once: true });
  
 const firebaseConfig = {
   apiKey: "AIzaSyC5HO9d6L8aYShrHJ2dT_0byg1bSod9vDA",
@@ -401,6 +423,7 @@ const firebaseConfig = {
 });
       }
       confirmationResult = await auth.signInWithPhoneNumber(phoneE164, recaptchaVerifier);
+      trackFinshraEvent("finshra_partner_otp_sent");
       otpEntry.style.display = "block";
       showOtpStatus("OTP sent. Check your SMS and enter the 6-digit code.", true);
      sendOtpButton.style.display = "none";
@@ -431,6 +454,7 @@ const firebaseConfig = {
         verifiedPhone = "";
         throw new Error("The verified number does not match the form number. Please try again.");
       }
+      trackFinshraEvent("finshra_partner_otp_verified");
       showOtpStatus("Mobile number verified successfully.", true);
      document.getElementById("phone-verified-tick").style.display = "flex";
 document.querySelector('label[for="otp-code"]').style.display = "none";
@@ -458,6 +482,7 @@ document.getElementById("otp-status").style.display = "none";
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Verification could not be completed.");
       if (result.verified && result.status === "PAID" && result.partnerId) {
+        trackFinshraEvent("finshra_partner_registration_paid", { value: 25, currency: "INR", transaction_id: orderId });
 document.getElementById("partner-form").style.display = "none";
 
 showStatus(
@@ -522,6 +547,7 @@ if (verifiedPhone !== expectedPhone) {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Could not start payment.");
       if (!result.paymentSessionId) throw new Error("Cashfree did not return a payment session.");
+      trackFinshraEvent("finshra_partner_checkout_started", { value: 25, currency: "INR" });
       const cashfree = Cashfree({ mode: result.mode === "sandbox" ? "sandbox" : "production" });
       await cashfree.checkout({ paymentSessionId: result.paymentSessionId, redirectTarget: "_self" });
     } catch (err) {
