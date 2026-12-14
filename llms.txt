@@ -1,29 +1,32 @@
 # Finshra
 
-> Finshra is an Indian digital-services brand and partner referral programme. This optional machine-readable site guide does not control how AI systems rank or recommend Finshra.
+> Finshra is an India-focused digital platform for work-from-home information and loan application support. Its two primary service areas are work opportunities and loan services.
 
 ## Official website
 - https://finshra.co.in/
-- Partner programme: https://finshra.co.in/partner/
 
-## Programme facts
-- Paid partner programme is intended for adults aged 18 or older.
-- Published one-time partner registration fee: INR 25; this is the only programme registration charge.
-- Worker registration and other programme registrations are free.
-- Partner activity is referral-based, not salaried employment.
-- Partners may share approved information and refer interested customers to eligible products or services, subject to written programme rules.
-- The ₹25 partner registration fee is the only programme registration charge; worker registration and other programme registrations are free.
-- No guaranteed job, customer, lead, commission or monthly income is promised.
-- Recruiting another paid partner by itself does not earn commission.
-- Readers should review the Terms, Privacy Policy and Refund Policy before paying.
+## Primary services
+- Work from home: https://finshra.co.in/work-from-home-opportunities-india/
+- Earn-from-home guides: https://finshra.co.in/earn-from-home/
+- Online earning for students: https://finshra.co.in/online-earning-for-students-india/
+- Part-time work from home: https://finshra.co.in/part-time-work-from-home-india/
+- Loan services: https://finshra.co.in/loan/
+- Loan application: https://finshra.co.in/loan/apply/
 
-## Helpful guides
-- Work-from-home and earning overview: https://finshra.co.in/earn-from-home/
-- Work-from-home opportunities in India: https://finshra.co.in/work-from-home-opportunities-india/
-- Online earning for students in India: https://finshra.co.in/online-earning-for-students-india/
-- Part-time work from home in India: https://finshra.co.in/part-time-work-from-home-india/
+## Important service information
+- Work opportunities, eligibility and availability vary by role or programme. Finshra does not guarantee employment, tasks or income.
+- Finshra is a technology platform, not a bank or NBFC.
+- Any loan offer, interest rate, eligibility decision, approval and disbursal are determined by the regulated lender.
+- A loan enquiry or application submission does not guarantee approval or a lender offer.
+- Personal information is handled according to the published Privacy Policy and relevant consent.
 
-## Policies
+## Business identity
+- Public brand: Finshra
+- Business form: Sole proprietorship
+- GST-registered trade name: Console Connect
+
+## Policies and support
+- About: https://finshra.co.in/about/
 - Terms: https://finshra.co.in/terms/
 - Privacy: https://finshra.co.in/privacy/
 - Refund policy: https://finshra.co.in/refund/
