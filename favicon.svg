@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
-<rect width="600" height="600" fill="#fff"/>
-<g fill="#111b29">
-  <path d="M267 8C183 8 112 75 112 159v33H57v94h55v304h138V286h120v-94H250v-27c0-34 18-52 53-52h68V10z"/>
-  <rect x="408" y="192" width="140" height="398" rx="2"/>
-  <ellipse cx="478" cy="100" rx="75" ry="74"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Finshra">
+  <rect width="600" height="600" rx="112" fill="#ffffff"/>
+  <path fill="#111b29" d="M267 8C183 8 112 75 112 159v33H57v94h55v304h138V286h120v-94H250v-27c0-34 18-52 53-52h68V10z"/>
+  <rect x="408" y="192" width="140" height="398" rx="2" fill="#111b29"/>
+  <ellipse cx="478" cy="100" rx="75" ry="74" fill="#00b65a"/>
 </svg>
