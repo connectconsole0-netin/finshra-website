@@ -51,11 +51,13 @@ html.motion-ready{scroll-behavior:smooth}
 <div class="grid">
 <div class="field"><label for="fullName">Full name *</label><input id="fullName" name="fullName" autocomplete="name" maxlength="90" placeholder="As per your records" required></div>
 <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required></div>
-<div class="field"><label for="phone">Mobile number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit Indian number" required><span class="hint">We may use this to contact you about this request.</span></div>
+<div class="field"><label for="phone">Mobile number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit Indian number" required><button class="backStep" id="sendOtp" type="button" style="margin-top:8px">Send OTP</button><div id="recaptcha-container"></div><div id="otpEntry" hidden style="margin-top:10px"><label for="otpCode">Enter 6-digit OTP</label><input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code"><button class="backStep" id="verifyOtp" type="button" style="margin-top:8px">Verify mobile</button></div><span class="hint" id="otpStatus" role="status" aria-live="polite">Verify your mobile number to continue.</span></div>
+<div class="field"><label for="age">Age *</label><input id="age" name="age" type="number" min="18" max="100" inputmode="numeric" placeholder="18 or above" required><span class="hint">Loan enquiries are accepted only from adults aged 18+.</span></div>
 <div class="field"><label for="city">City / district *</label><input id="city" name="city" maxlength="90" autocomplete="address-level2" placeholder="Your city or district" required></div>
 </div>
 </section>
 <section class="formStep" data-step="2" hidden><div class="sectionTitle"><span class="num">02</span><h2>Your loan requirement</h2></div>
+<div class="field"><label for="loanType">Loan type *</label><select id="loanType" name="loanType" required><option value="">Select loan type</option><option value="personal">Personal loan</option><option value="business">Business loan</option></select></div>
 <div class="field"><label>Amount required *</label><div class="amountChoices">
 <label class="amountChoice"><input type="radio" name="loanAmount" value="50000" required><span>₹50,000</span></label>
 <label class="amountChoice"><input type="radio" name="loanAmount" value="100000"><span>₹1 lakh</span></label>
@@ -63,16 +65,17 @@ html.motion-ready{scroll-behavior:smooth}
 <label class="amountChoice"><input type="radio" name="loanAmount" value="300000"><span>₹3 lakh</span></label>
 <label class="amountChoice"><input type="radio" name="loanAmount" value="500000"><span>₹5 lakh</span></label>
 <label class="amountChoice"><input type="radio" name="loanAmount" value="other"><span>Other amount</span></label>
-</div></div>
+</div><div class="field" id="customAmountField" hidden><label for="customAmount">Enter amount (₹) *</label><input id="customAmount" type="number" min="10000" max="5000000" step="1000" placeholder="₹10,000 to ₹50,00,000"></div></div>
 <div class="grid">
 <div class="field"><label for="purpose">Loan purpose *</label><select id="purpose" name="purpose" required><option value="">Select purpose</option><option>Personal expenses</option><option>Medical expenses</option><option>Education</option><option>Home improvement</option><option>Business / self-employment</option><option>Debt consolidation</option><option>Other</option></select></div>
 <div class="field"><label for="employment">Employment type *</label><select id="employment" name="employment" required><option value="">Select employment</option><option>Salaried</option><option>Self-employed</option><option>Business owner</option><option>Other</option></select></div>
 <div class="field"><label for="income">Monthly income range *</label><select id="income" name="income" required><option value="">Select range</option><option>Below ₹15,000</option><option>₹15,000–₹25,000</option><option>₹25,001–₹50,000</option><option>₹50,001–₹1,00,000</option><option>Above ₹1,00,000</option></select></div>
+<div class="field"><label for="tenureMonths">Preferred tenure *</label><select id="tenureMonths" name="tenureMonths" required><option value="">Select tenure</option><option value="6">6 months</option><option value="12">12 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="36">36 months</option><option value="48">48 months</option><option value="60">60 months</option><option value="72">72 months</option><option value="84">84 months</option></select></div>
 <div class="field"><label for="consentContact">Preferred contact *</label><select id="consentContact" name="preferredContact" required><option value="">Select preference</option><option>Email</option><option>Phone call</option></select></div>
 </div>
 <div class="field"><label for="message">Anything else? <span style="font-weight:500;color:#8b95a2">(optional)</span></label><input id="message" name="message" maxlength="300" placeholder="Brief note about your requirement"></div>
 <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-<label class="consent"><input type="checkbox" id="consent" required><span>I confirm that the details I have provided are accurate. I have read the <a href="/loan/privacy/" target="_blank" rel="noopener">Privacy Notice</a> and consent to Finshra using these details to receive and respond to this initial application request. I understand this does not guarantee a loan. My details will not be sent to a lender through this form.</span></label>
+<label class="consent"><input type="checkbox" id="consent" name="consent" required><span>I confirm that the details I have provided are accurate. I have read the <a href="/loan/privacy/" target="_blank" rel="noopener">Privacy Notice</a> and consent to Finshra using these details to receive and respond to this initial application request. I understand this does not guarantee a loan. My details will not be sent to a lender through this form.</span></label>
 </section>
 <div class="stepActions"><button class="backStep" id="backStep" type="button" hidden>← Back</button><button class="submit" id="nextStep" type="button">Continue <span aria-hidden="true">→</span></button><button class="submit" id="submitBtn" type="submit" hidden>Submit application <span aria-hidden="true">→</span></button></div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
@@ -80,17 +83,168 @@ html.motion-ready{scroll-behavior:smooth}
 <p class="hint formFootnote">Your information is used to receive and respond to this request. No application fee.</p>
 </form></div></main>
 <footer>© 2026 Finshra · <a href="/loan/privacy/">Privacy</a> · <a href="/loan/terms/">Terms</a></footer>
-<div id="success" role="dialog" aria-modal="true" aria-labelledby="successTitle"><div class="successCard"><div class="confetti" id="confetti"></div><div class="successIcon">✓</div><h2 id="successTitle">Application submitted!</h2><p id="successText">Your request has been received. A confirmation email is on its way.</p><div class="refBox" id="reference">FIN-XXXXXXXX</div><p style="font-size:.82rem">Save this reference for future communication. This is an acknowledgement only, not a loan approval.</p><a class="submit" href="/loan/">Back to Finshra Loan</a></div></div>
+<div id="success" role="dialog" aria-modal="true" aria-labelledby="successTitle"><div class="successCard"><div class="confetti" id="confetti"></div><div class="successIcon">✓</div><h2 id="successTitle">Application submitted!</h2><p id="successText">Your request has been received. Save your reference number for future communication.</p><div class="refBox" id="reference">FIN-XXXXXXXX</div><p style="font-size:.82rem">Save this reference for future communication. This is an acknowledgement only, not a loan approval.</p><a class="submit" href="/loan/">Back to Finshra Loan</a></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
-const form=document.getElementById("loanForm"),statusBox=document.getElementById("status"),btn=document.getElementById("submitBtn");
-function status(msg,kind="info"){statusBox.textContent=msg;statusBox.className="status show "+(kind==="error"?"error":"info")}
-function confetti(){const c=document.getElementById("confetti");c.innerHTML="";for(let i=0;i<42;i++){const p=document.createElement("b");p.style.left=(Math.random()*100)+"%";p.style.animationDelay=(Math.random()*.55)+"s";p.style.transform="rotate("+Math.random()*180+"deg)";c.appendChild(p)}}
-form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;if(!document.getElementById("consent").checked){status("Please confirm the privacy consent before submitting.","error");return}
-const data=Object.fromEntries(new FormData(form).entries());delete data.consent;btn.disabled=true;btn.textContent="Submitting securely…";
-try{const response=await fetch("/api/loan-applications",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const result=await response.json().catch(()=>({}));if(!response.ok||!result.success)throw new Error(result.message||"The application service is not available yet. Please try again later.");document.getElementById("reference").textContent=result.reference||"FIN-RECEIVED";document.getElementById("successText").textContent=result.emailSent===false?"Your request has been received. Email confirmation is delayed; please save your reference number.":"Your request has been received. A confirmation email has been sent to "+data.email+".";confetti();document.getElementById("success").style.display="grid";form.reset();}catch(err){status(err.message,"error")}finally{btn.disabled=false;btn.innerHTML='Submit application <span aria-hidden="true">→</span>'}});
-</script><script>
-(()=>{const panels=[...document.querySelectorAll('.formStep')],next=document.getElementById('nextStep'),back=document.getElementById('backStep'),submit=document.getElementById('submitBtn'),fill=document.getElementById('progressFill'),label=document.getElementById('stepLabel'),title=document.getElementById('stepTitle'),percent=document.getElementById('stepPercent');let step=1;
-function showStep(n){step=n;panels.forEach(p=>{const active=Number(p.dataset.step)===step;p.hidden=!active;p.classList.toggle('active',active)});next.hidden=step!==1;submit.hidden=step!==2;back.hidden=step!==2;fill.style.width=step===1?'50%':'100%';label.textContent='STEP '+step+' OF 2';title.textContent=step===1?'Your details':'Loan requirement';percent.textContent=step===1?'50%':'100%';if(step===2)document.getElementById('purpose').focus({preventScroll:true});window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-next.addEventListener('click',()=>{for(const field of panels[0].querySelectorAll('input,select')){if(!field.checkValidity()){field.reportValidity();field.focus();return}}showStep(2)});
-back.addEventListener('click',()=>showStep(1));showStep(1)})();
+const LOAN_API_BASE = "https://finshra-loan-api.REPLACE_WITH_YOUR_WORKERS_SUBDOMAIN.workers.dev";
+const firebaseConfig = {
+  apiKey: "AIzaSyC5HO9d6L8aYShrHJ2dT_0byg1bSod9vDA",
+  authDomain: "finshra-da9ae.firebaseapp.com",
+  databaseURL: "https://finshra-da9ae-default-rtdb.firebaseio.com",
+  projectId: "finshra-da9ae",
+  storageBucket: "finshra-da9ae.firebasestorage.app",
+  messagingSenderId: "877510514571",
+  appId: "1:877510514571:web:b2869252b8693e48aac18e",
+  measurementId: "G-SWG7XMFE0B"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const form = document.getElementById("loanForm");
+const statusBox = document.getElementById("status");
+const submitBtn = document.getElementById("submitBtn");
+const phoneInput = document.getElementById("phone");
+const otpStatus = document.getElementById("otpStatus");
+const otpEntry = document.getElementById("otpEntry");
+const sendOtpButton = document.getElementById("sendOtp");
+const verifyOtpButton = document.getElementById("verifyOtp");
+let confirmationResult = null;
+let recaptchaVerifier = null;
+let verifiedFirebaseIdToken = "";
+let verifiedPhone = "";
+function status(message, kind = "info") {
+  statusBox.textContent = message;
+  statusBox.className = "status show " + (kind === "error" ? "error" : "info");
+}
+function otpMessage(message, success = false) {
+  otpStatus.textContent = message;
+  otpStatus.style.color = success ? "#17663a" : "#8a3b16";
+}
+function currentE164Phone() {
+  const digits = phoneInput.value.trim();
+  if (!/^[6-9]\\d{9}$/.test(digits)) throw new Error("Enter a valid 10-digit Indian mobile number.");
+  return "+91" + digits;
+}
+phoneInput.addEventListener("input", () => {
+  if (verifiedPhone && verifiedPhone !== "+91" + phoneInput.value.trim()) {
+    verifiedFirebaseIdToken = ""; verifiedPhone = ""; confirmationResult = null;
+    otpEntry.hidden = true; sendOtpButton.disabled = false;
+    phoneInput.readOnly = false;
+    otpMessage("Mobile number changed. Verify the new number.");
+  }
+});
+sendOtpButton.addEventListener("click", async () => {
+  try {
+    const number = currentE164Phone();
+    sendOtpButton.disabled = true; sendOtpButton.textContent = "Sending OTP…";
+    if (!recaptchaVerifier) recaptchaVerifier = new firebase.auth.RecaptchaVerifier("recaptcha-container", { size: "invisible" });
+    confirmationResult = await auth.signInWithPhoneNumber(number, recaptchaVerifier);
+    otpEntry.hidden = false;
+    otpMessage("OTP sent. Enter the 6-digit code received by SMS.", true);
+  } catch (error) {
+    confirmationResult = null;
+    otpMessage(error.message || "Could not send OTP. Please try again.");
+    if (recaptchaVerifier) { try { recaptchaVerifier.clear(); } catch {} recaptchaVerifier = null; document.getElementById("recaptcha-container").innerHTML = ""; }
+  } finally {
+    sendOtpButton.disabled = Boolean(confirmationResult);
+    sendOtpButton.textContent = confirmationResult ? "OTP sent" : "Send OTP";
+  }
+});
+verifyOtpButton.addEventListener("click", async () => {
+  try {
+    if (!confirmationResult) throw new Error("Send an OTP first.");
+    const code = document.getElementById("otpCode").value.trim();
+    if (!/^\\d{6}$/.test(code)) throw new Error("Enter the 6-digit OTP.");
+    verifyOtpButton.disabled = true; verifyOtpButton.textContent = "Verifying…";
+    const credential = await confirmationResult.confirm(code);
+    verifiedFirebaseIdToken = await credential.user.getIdToken(true);
+    verifiedPhone = credential.user.phoneNumber || "";
+    if (verifiedPhone !== currentE164Phone()) throw new Error("Verified mobile number does not match.");
+    phoneInput.readOnly = true; otpEntry.hidden = true;
+    sendOtpButton.textContent = "Mobile verified"; sendOtpButton.disabled = true;
+    otpMessage("Mobile number verified successfully.", true);
+  } catch (error) {
+    verifiedFirebaseIdToken = ""; verifiedPhone = "";
+    otpMessage(error.message || "OTP verification failed.");
+  } finally {
+    verifyOtpButton.disabled = false; verifyOtpButton.textContent = "Verify mobile";
+  }
+});
+const panels = [...document.querySelectorAll(".formStep")];
+const next = document.getElementById("nextStep");
+const back = document.getElementById("backStep");
+const progressFill = document.getElementById("progressFill");
+const stepLabel = document.getElementById("stepLabel");
+const stepTitle = document.getElementById("stepTitle");
+const stepPercent = document.getElementById("stepPercent");
+let step = 1;
+function showStep(n) {
+  step = n;
+  panels.forEach(panel => {
+    const active = Number(panel.dataset.step) === step;
+    panel.hidden = !active; panel.classList.toggle("active", active);
+  });
+  next.hidden = step !== 1; submitBtn.hidden = step !== 2; back.hidden = step !== 2;
+  progressFill.style.width = step === 1 ? "50%" : "100%";
+  stepLabel.textContent = "STEP " + step + " OF 2";
+  stepTitle.textContent = step === 1 ? "Your details" : "Loan requirement";
+  stepPercent.textContent = step === 1 ? "50%" : "100%";
+  window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+next.addEventListener("click", () => {
+  for (const field of panels[0].querySelectorAll("input[required],select[required]")) {
+    if (!field.checkValidity()) { field.reportValidity(); field.focus(); return; }
+  }
+  if (!verifiedFirebaseIdToken || verifiedPhone !== "+91" + phoneInput.value.trim()) {
+    otpMessage("Verify your mobile number by OTP before continuing."); return;
+  }
+  showStep(2);
+});
+back.addEventListener("click", () => showStep(1));
+const customAmountField = document.getElementById("customAmountField");
+const customAmount = document.getElementById("customAmount");
+form.querySelectorAll('input[name="loanAmount"]').forEach(radio => radio.addEventListener("change", () => {
+  const isOther = radio.checked && radio.value === "other";
+  customAmountField.hidden = !isOther; customAmount.required = isOther;
+}));
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (step !== 2) return;
+  const visibleRequired = panels[1].querySelectorAll("input[required],select[required]");
+  for (const field of visibleRequired) {
+    if (!field.checkValidity()) { field.reportValidity(); field.focus(); return; }
+  }
+  if (!document.getElementById("consent").checked) { status("Please confirm the privacy consent before submitting.", "error"); return; }
+  if (!verifiedFirebaseIdToken || verifiedPhone !== "+91" + phoneInput.value.trim()) {
+    status("Mobile verification has expired. Please verify your number again.", "error"); showStep(1); return;
+  }
+  if (LOAN_API_BASE.includes("REPLACE_WITH_YOUR_WORKERS_SUBDOMAIN")) {
+    status("The loan application service is not connected yet. Please try again later.", "error"); return;
+  }
+  const data = Object.fromEntries(new FormData(form).entries());
+  const selectedAmount = form.querySelector('input[name="loanAmount"]:checked');
+  data.loanAmount = selectedAmount.value === "other" ? Number(customAmount.value) : Number(selectedAmount.value);
+  data.tenureMonths = Number(data.tenureMonths);
+  data.age = Number(data.age);
+  data.phone = verifiedPhone;
+  data.firebaseIdToken = verifiedFirebaseIdToken;
+  data.consent = document.getElementById("consent").checked;
+  submitBtn.disabled = true; submitBtn.textContent = "Submitting securely…";
+  try {
+    const response = await fetch(LOAN_API_BASE + "/api/loan-applications", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) throw new Error(result.message || "Application could not be submitted.");
+    document.getElementById("reference").textContent = result.reference;
+    document.getElementById("successText").textContent = "Your request has been received. No email confirmation is configured yet. Save your reference number.";
+    document.getElementById("success").style.display = "grid";
+    form.reset();
+  } catch (error) {
+    status(error.message || "Could not submit your application. Please try again.", "error");
+  } finally {
+    submitBtn.disabled = false; submitBtn.innerHTML = 'Submit application <span aria-hidden="true">→</span>';
+  }
+});
+showStep(1);
 </script></body></html>
