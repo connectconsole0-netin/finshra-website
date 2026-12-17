@@ -101,7 +101,7 @@ export default {
 
     if (path === "/api/otp/verify") {
       const code = String(body.otp || "").trim();
-      if (!/^\\d{6}$/.test(code)) return json({ success: false, message: "Enter the 6-digit OTP." }, 400, origin);
+      if (!/^\d{6}$/.test(code)) return json({ success: false, message: "Enter the 6-digit OTP." }, 400, origin);
       const response = await stub.fetch("https://otp-session/verify", {
         method: "POST",
         headers: { "content-type": "application/json" },
