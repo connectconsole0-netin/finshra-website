@@ -138,6 +138,15 @@ export class OtpSession {
       }
 
       const hash = await hmacHex(data.pepper, data.phone + ":" + data.otp);
+      // Persist the rate-limit reservation before the network call so concurrent
+      // requests cannot bypass the per-number cooldown.
+      await this.ctx.storage.put("state", {
+        otpHash: hash,
+        expiresAt: now + 300000,
+        attempts: 0,
+        lastSentAt: now,
+        sentTimes: [...sentTimes, now]
+      });
       const apiUrl = `https://graph.facebook.com/${data.apiVersion}/${data.phoneNumberId}/messages`;
       const payload = {
         messaging_product: "whatsapp",
@@ -162,20 +171,14 @@ export class OtpSession {
         });
         metaData = await metaResponse.json();
       } catch {
+        await this.ctx.storage.put("state", { lastSentAt: now, sentTimes: [...sentTimes, now] });
         return Response.json({ success: false, message: "WhatsApp delivery service could not be reached." }, { status: 502 });
       }
       if (!metaResponse.ok) {
         console.error("Meta WhatsApp API error", metaData);
+        await this.ctx.storage.put("state", { lastSentAt: now, sentTimes: [...sentTimes, now] });
         return Response.json({ success: false, message: "WhatsApp could not send the OTP. Please try again later." }, { status: 502 });
       }
-
-      await this.ctx.storage.put("state", {
-        otpHash: hash,
-        expiresAt: now + 300000,
-        attempts: 0,
-        lastSentAt: now,
-        sentTimes: [...sentTimes, now]
-      });
       return Response.json({ success: true, message: "OTP sent to your WhatsApp. It expires in 5 minutes." });
     }
 
