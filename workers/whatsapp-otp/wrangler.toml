@@ -1,0 +1,17 @@
+name = "finshra-whatsapp-otp"
+main = "src/index.js"
+compatibility_date = "2026-12-17"
+
+[vars]
+META_API_VERSION = "v27.0"
+META_OTP_TEMPLATE = "finshra_login_otp"
+ALLOWED_ORIGINS = "https://finshra.co.in,https://www.finshra.co.in"
+# Set OTP_TEMPLATE_LANGUAGE dynamically per request: en_US or hi.
+
+[[durable_objects.bindings]]
+name = "OTP_SESSIONS"
+class_name = "OtpSession"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["OtpSession"]
